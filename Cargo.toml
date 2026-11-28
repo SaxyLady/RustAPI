@@ -1,0 +1,25 @@
+# Workspace for learning. Each exercise / experiment is its own crate under crates/.
+# Add one with:  cargo new crates/<name>   (it is picked up automatically)
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+publish = false
+
+# Shared lint settings. Opt in from a member crate with:
+#   [lints]
+#   workspace = true
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+# Uncomment when you want stricter feedback (noisy while learning):
+# pedantic = { level = "warn", priority = -1 }
+# unwrap_used = "warn"
+
+# Shared dependency versions. Members reference them with: tokio = { workspace = true }
+[workspace.dependencies]
